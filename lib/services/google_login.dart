@@ -20,7 +20,7 @@ class GoogleLogin {
   /// APK: Supabase mengirim token ke halaman jembatan ini (https), lalu halaman itu
   /// membuka aplikasi lewat kulkasku://login-callback. Browser HP sering menolak
   /// langsung membuka aplikasi dari pengalihan otomatis, jadi lewat halaman ini lebih andal.
-  static const redirectApk = 'https://mitafbr.github.io/kulkasku/kembali.html';
+  static const redirectApk = '${AppConfig.linkWeb}/kembali.html';
 
   static void _cekSiap() {
     if (!AppConfig.pakaiSupabase) {

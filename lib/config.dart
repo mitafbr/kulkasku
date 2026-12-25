@@ -21,6 +21,9 @@ class AppConfig {
   /// Nama bucket Storage untuk foto profil (dibuat oleh supabase/setup.sql).
   static const String bucketFoto = 'avatar';
 
+  /// Alamat web Kulkasku di Vercel (tanpa garis miring di akhir). Dipakai APK untuk login Google.
+  static const String linkWeb = 'https://kulkasku-blue.vercel.app';
+
   /// Repo GitHub kamu (dipakai untuk link "Unduh APK" & halaman Tentang).
   static const String githubRepo = 'mitafbr/kulkasku';
   static String get linkApk => 'https://github.com/$githubRepo/releases/latest/download/app-release.apk';
