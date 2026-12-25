@@ -1,11 +1,15 @@
+# Versi WEB dibangun dan ditayangkan oleh Vercel (lihat vercel.json).
 # Setiap kali kamu push ke branch main, GitHub otomatis:
-#  1. membangun versi WEB lalu menayangkannya di GitHub Pages
-#  2. membangun APK Android lalu menaruhnya di halaman Releases
-name: Build Kulkasku (Web + APK)
+#  1. menjalankan test
+#  2. mengalihkan alamat lama (GitHub Pages) ke Vercel
+#  3. membangun APK Android lalu menaruhnya di halaman Releases
+# Pada pull request, test dan APK hanya dicoba, tidak dirilis.
+name: Build Kulkasku (APK)
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -18,8 +22,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  web:
-    name: Build web
+  test:
+    name: Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,16 +37,21 @@ jobs:
           dart run tool/setup.dart
       - run: flutter pub get
       - run: flutter test
-      - name: Build web
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
-      - run: cp build/web/index.html build/web/404.html
+      # APK versi lama masih memakai kembali.html di alamat GitHub Pages.
+      - name: Siapkan halaman pengalihan
+        run: |
+          mkdir -p build/pages
+          cp tool/pages/index.html build/pages/index.html
+          cp tool/pages/index.html build/pages/404.html
+          cp tool/web/*.html build/pages/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/web
+          path: build/pages
 
   deploy:
-    name: Tayangkan ke GitHub Pages
-    needs: web
+    name: Alihkan GitHub Pages ke Vercel
+    needs: test
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -76,6 +85,7 @@ jobs:
           name: kulkasku-apk
           path: build/app/outputs/flutter-apk/app-release.apk
       - name: Rilis APK
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}

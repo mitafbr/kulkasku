@@ -5,7 +5,7 @@ Tugas Akhir **BTNG 2026 · Divisi Mobile** (DNCC, Universitas Dian Nuswantoro).
 
 Dibuat oleh **Miftachul Jannah Wigno Febriyani (Mita)** · [MIT License](LICENSE) © 2026 Mita
 
-- 🌐 Web: https://mitafbr.github.io/kulkasku/
+- 🌐 Web: https://kulkasku-blue.vercel.app/
 - 📱 APK Android: [unduh versi terbaru](https://github.com/mitafbr/kulkasku/releases/latest/download/app-release.apk)
 
 ---
@@ -50,7 +50,8 @@ lib/
   widgets/               ← Mumu, dapur & kulkas, navbar ranting, taman
   pages/                 ← halaman-halaman aplikasi
 supabase/setup.sql       ← tabel, keamanan (RLS), fungsi, storage, isi katalog
-.github/workflows/       ← build web (GitHub Pages) + APK (Releases) otomatis
+vercel.json              ← build & tayang web otomatis di Vercel
+.github/workflows/       ← test + build APK (Releases) otomatis
 ```
 
 Backend: **Supabase** (Postgres + Auth + Storage) diakses lewat REST API. Kalau `config.dart` kosong, aplikasi memakai **mode lokal** (data hanya tersimpan di perangkat/browser masing-masing). Pengguna baru wajib **Daftar** dulu sebelum bisa Masuk.

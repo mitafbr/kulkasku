@@ -49,7 +49,7 @@ Tunggu sampai muncul `http://localhost:8080`, lalu buka alamat itu di Opera.
 > **Kenapa pakai `--release`?** Tanpa itu, Flutter berjalan dalam mode *debug*
 > yang sengaja lambat (untuk memudahkan mencari error). Dengan `--release`,
 > animasi jadi mulus dan web terasa jauh lebih cepat. Versi yang nanti tayang
-> di GitHub Pages juga memakai mode release.
+> di Vercel juga memakai mode release.
 >
 > Tampilan otomatis menyesuaikan layar: di HP tampil versi mobile, di laptop/PC
 > tampil versi landscape (menu di kiri). Untuk mencoba tampilan HP di laptop,
@@ -116,10 +116,11 @@ Tombol **Masuk dengan Google** baru berfungsi setelah langkah 2 (Supabase) seles
 1. Supabase → **Authentication → Sign In / Providers → Google** → Enable.
 2. Tempel **Client ID** dan **Client secret** → Save.
 3. Supabase → **Authentication → URL Configuration**:
-   - **Site URL**: `https://mitafbr.github.io/kulkasku/`
-   - **Redirect URLs** → tambahkan tiga alamat ini:
+   - **Site URL**: `https://kulkasku-blue.vercel.app/`
+   - **Redirect URLs** → tambahkan empat alamat ini:
      - `http://localhost:8080/**` (untuk coba di laptop)
-     - `https://mitafbr.github.io/kulkasku/**` (web publik)
+     - `https://kulkasku-blue.vercel.app/**` (web publik, dipakai juga oleh APK)
+     - `https://mitafbr.github.io/kulkasku/**` (alamat lama, untuk APK versi lama)
      - `kulkasku://login-callback` (APK Android)
 
 **C. Jalankan ulang**
@@ -162,11 +163,11 @@ Saat pertama push, akan muncul jendela login GitHub. Login saja, lalu tunggu sam
 
 ## 4. Tayangkan web + buat APK otomatis (gratis)
 
-1. Di repo GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Buka tab **Actions**. Workflow **Build Kulkasku (Web + APK)** berjalan otomatis setiap kamu push. Tunggu ±5–8 menit sampai semuanya centang hijau ✅.
+1. **Web**: buka https://vercel.com/new, pilih repo `kulkasku`, lalu klik **Deploy**. Pengaturannya sudah ada di `vercel.json`, jadi tidak perlu diubah. Setelah itu Vercel membangun ulang web setiap kamu push.
+2. **APK**: buka tab **Actions** di GitHub. Workflow **Build Kulkasku (APK)** berjalan otomatis setiap kamu push. Tunggu ±5–8 menit sampai semuanya centang hijau ✅.
    - Kalau belum jalan, klik workflow-nya lalu **Run workflow**.
 3. Hasilnya:
-   - **Web**: `https://mitafbr.github.io/kulkasku/`
+   - **Web**: `https://kulkasku-blue.vercel.app/` (dibangun oleh Vercel, bukan GitHub Actions)
    - **APK**: halaman **Releases** di repo, file `app-release.apk`. Link unduh langsung:
      `https://github.com/mitafbr/kulkasku/releases/latest/download/app-release.apk`
    - Di versi web ada tombol **Unduh APK Android** yang memakai link itu.
@@ -192,8 +193,7 @@ Web dan APK otomatis dibangun ulang.
 ## 6. Hak cipta & keamanan
 
 - **LICENSE (MIT © 2026 Mita)**: siapa pun yang memakai kodenya **wajib** mencantumkan namamu dan teks lisensi. Namamu juga tampil di halaman **Tentang** di dalam aplikasi.
-- Repo **public** berarti kodenya bisa dibaca orang. Itu yang membuat web gratis di GitHub Pages.
-  - Kalau mau **kodenya private tapi web tetap online**, perlu GitHub Pro. Sebagai mahasiswa kamu bisa dapat **gratis** lewat **GitHub Student Developer Pack** (https://education.github.com/pack, daftar pakai email kampus).
+- Repo **public** berarti kodenya bisa dibaca orang. Kalau dibuat private, web di Vercel tetap jalan, tapi link unduh APK dari Releases tidak bisa dibuka orang lain.
 - Yang tidak boleh bocor sudah diamankan:
   - Kata sandi pengguna dienkripsi oleh Supabase.
   - Tiap akun hanya bisa membaca datanya sendiri (Row Level Security).
@@ -204,7 +204,6 @@ Web dan APK otomatis dibangun ulang.
 ## 7. (Opsional) Domain sendiri
 
 Kalau nanti membeli domain (misalnya `kulkasku.my.id`):
-1. Repo → **Settings → Pages → Custom domain** → isi `kulkasku.my.id` → Save.
-2. Di panel DNS penjual domain, buat record **CNAME** `www` → `mitafbr.github.io`, dan record **A** untuk `@` ke IP GitHub Pages:
-   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-3. Ubah `--base-href` di `.github/workflows/build.yml` menjadi `"/"`, lalu push.
+1. Vercel → project **kulkasku** → **Settings → Domains** → tambahkan `kulkasku.my.id`.
+2. Di panel DNS penjual domain, buat record persis seperti yang ditampilkan Vercel.
+3. Ubah `linkWeb` di `lib/config.dart` dan alamat di `tool/pages/index.html`, tambahkan alamat baru di Supabase (bagian 2b langkah B.3), lalu push.

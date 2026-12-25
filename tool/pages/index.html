@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulkasku pindah alamat</title>
+<link rel="canonical" href="https://kulkasku-blue.vercel.app/">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F3EFE7;color:#1F2A1B;font:16px/1.6 system-ui,sans-serif;text-align:center}
+main{max-width:380px;padding:32px 22px}
+h1{color:#2F7D3A;font-family:Georgia,serif;font-style:italic;font-size:38px;margin:0 0 6px}
+a{color:#2F7D3A;font-weight:800}
+</style></head>
+<body><main>
+<h1>Kulkasku.</h1>
+<p>Kulkasku sudah pindah ke<br><a id="baru" href="https://kulkasku-blue.vercel.app/">kulkasku-blue.vercel.app</a></p>
+</main>
+<script>
+  // Bagian "?..." dan "#..." ikut diteruskan supaya login Google yang kembali ke alamat lama tetap jalan.
+  var tujuan = 'https://kulkasku-blue.vercel.app/' + location.search + location.hash;
+  document.getElementById('baru').href = tujuan;
+  location.replace(tujuan);
+</script>
+</body></html>
