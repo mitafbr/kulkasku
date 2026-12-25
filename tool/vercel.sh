@@ -4,8 +4,8 @@
 #   bash tool/vercel.sh build   -> menyiapkan folder web/ lalu build ke build/web
 set -euo pipefail
 
-# Versi Flutter dikunci supaya hasil build selalu sama. Naikkan kalau perlu.
-VERSI="3.50.4"
+# Versi Flutter dikunci. Samakan dengan .github/workflows/build.yml kalau dinaikkan.
+VERSI="3.47.7"
 TEMPAT="${FLUTTER_TEMPAT:-$HOME/flutter-sdk}"
 FLUTTER="$TEMPAT/flutter/bin/flutter"
 DART="$TEMPAT/flutter/bin/dart"
