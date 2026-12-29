@@ -1,8 +1,7 @@
 # Versi WEB dibangun dan ditayangkan oleh Vercel (lihat vercel.json).
 # Setiap kali kamu push ke branch main, GitHub otomatis:
 #  1. menjalankan test
-#  2. mengalihkan alamat lama (GitHub Pages) ke Vercel
-#  3. membangun APK Android lalu menaruhnya di halaman Releases
+#  2. membangun APK Android lalu menaruhnya di halaman Releases
 # Pada pull request, test dan APK hanya dicoba, tidak dirilis.
 name: Build Kulkasku (APK)
 
@@ -14,8 +13,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 # Dikunci: Flutter 3.50.4 membuat build APK gagal di lint image_picker_android.
 # Samakan dengan VERSI di tool/vercel.sh kalau dinaikkan.
@@ -43,28 +40,6 @@ jobs:
           dart run tool/setup.dart
       - run: flutter pub get
       - run: flutter test
-      # APK versi lama masih memakai kembali.html di alamat GitHub Pages.
-      - name: Siapkan halaman pengalihan
-        run: |
-          mkdir -p build/pages
-          cp tool/pages/index.html build/pages/index.html
-          cp tool/pages/index.html build/pages/404.html
-          cp tool/web/*.html build/pages/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: build/pages
-
-  deploy:
-    name: Alihkan GitHub Pages ke Vercel
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
 
   apk:
     name: Build APK Android

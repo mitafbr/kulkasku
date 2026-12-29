@@ -114,6 +114,20 @@ class ApiClient {
     return s;
   }
 
+  /// Masuk memakai username. Emailnya dicari oleh Edge Function "masuk-username"
+  /// di server, jadi aplikasi tidak pernah menerima email akun orang lain.
+  Future<Sesi> masukUsername(String username, String password) async {
+    final res = await http.post(
+      Uri.parse('$_base/functions/v1/masuk-username'),
+      headers: _header(auth: false),
+      body: jsonEncode({'username': username, 'password': password}),
+    );
+    if (res.statusCode != 200) throw ApiException(_pesanAuth(res), res.statusCode);
+    final s = Sesi.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
+    await _simpanSesi(s);
+    return s;
+  }
+
   /// Daftar akun baru. Data profil dikirim sebagai metadata; trigger di database
   /// otomatis membuat baris di tabel "profil".
   Future<void> daftar({
