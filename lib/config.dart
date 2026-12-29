@@ -27,7 +27,7 @@ class AppConfig {
   /// Repo publik (dipakai untuk link "Unduh APK", halaman Tentang, dan Kontak).
   /// Repo kode Kulkasku sendiri privat, jadi APK-nya dibagikan lewat repo portofolio.
   static const String githubRepo = 'mitafbr/portofolio';
-  static String get linkApk => 'https://github.com/$githubRepo/releases/download/kulkasku/app-release.apk';
+  static String get linkApk => 'https://mitafbr.github.io/portofolio/unduh/kulkasku.apk';
   static String get linkRepo => 'https://github.com/$githubRepo';
 
   static bool get pakaiSupabase => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;

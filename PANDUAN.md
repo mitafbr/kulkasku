@@ -168,8 +168,8 @@ Saat pertama push, akan muncul jendela login GitHub. Login saja, lalu tunggu sam
    - Kalau belum jalan, klik workflow-nya lalu **Run workflow**.
 3. Hasilnya:
    - **Web**: `https://kulkasku-blue.vercel.app/` (dibangun oleh Vercel, bukan GitHub Actions)
-   - **APK**: halaman **Releases** di repo ini, file `app-release.apk`. Karena repo ini privat, unggah file itu ke rilis `kulkasku` di repo `portofolio` supaya bisa diunduh orang:
-     `https://github.com/mitafbr/portofolio/releases/download/kulkasku/app-release.apk`
+   - **APK**: halaman **Releases** di repo ini, file `app-release.apk`. Karena repo ini privat, simpan file itu sebagai `unduh/kulkasku.apk` di repo `portofolio` supaya bisa diunduh orang:
+     `https://mitafbr.github.io/portofolio/unduh/kulkasku.apk`
    - Di versi web ada tombol **Unduh APK Android** yang memakai link itu.
 
 Cara memasang APK di HP: unduh `app-release.apk`, buka file-nya, izinkan **Instal dari sumber tidak dikenal**, lalu Install.
@@ -193,7 +193,7 @@ Web dan APK otomatis dibangun ulang.
 ## 6. Hak cipta & keamanan
 
 - **LICENSE (MIT © 2026 Mita)**: siapa pun yang memakai kodenya **wajib** mencantumkan namamu dan teks lisensi. Namamu juga tampil di halaman **Tentang** di dalam aplikasi.
-- Repo ini dibuat **private** supaya kodenya tidak bisa dibaca orang. Web di Vercel tetap jalan, dan APK dibagikan lewat Releases di repo `portofolio`.
+- Repo ini dibuat **private** supaya kodenya tidak bisa dibaca orang. Web di Vercel tetap jalan, dan APK dibagikan lewat web portofolio (`unduh/kulkasku.apk`).
 - Yang tidak boleh bocor sudah diamankan:
   - Kata sandi pengguna dienkripsi oleh Supabase.
   - Tiap akun hanya bisa membaca datanya sendiri (Row Level Security).
