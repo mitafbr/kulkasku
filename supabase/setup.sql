@@ -108,10 +108,9 @@ create trigger saat_daftar after insert on auth.users
   for each row execute procedure public.buat_profil_baru();
 
 -- ---------- 7. Fungsi bantu untuk login pakai username ----------
-create or replace function public.email_by_username(uname text)
-returns text language sql security definer set search_path = public as $$
-  select email from public.profil where username = lower(uname) limit 1;
-$$;
+-- Login dengan username ditangani Edge Function "masuk-username"
+-- (supabase/functions/masuk-username). Fungsi lama ini membocorkan email, jadi dihapus.
+drop function if exists public.email_by_username(text);
 
 create or replace function public.username_dipakai(uname text)
 returns boolean language sql security definer set search_path = public as $$
@@ -131,9 +130,10 @@ grant usage on schema public to anon, authenticated;
 grant select on public.katalog to anon, authenticated;
 grant select, insert, update, delete on public.profil, public.bahan, public.riwayat to authenticated;
 
-grant execute on function public.email_by_username(text) to anon, authenticated;
 grant execute on function public.username_dipakai(text) to anon, authenticated;
+revoke execute on function public.hapus_akun() from public, anon;
 grant execute on function public.hapus_akun() to authenticated;
+revoke execute on function public.buat_profil_baru() from public, anon, authenticated;
 
 -- ---------- 8. Storage untuk foto profil ----------
 insert into storage.buckets (id, name, public)

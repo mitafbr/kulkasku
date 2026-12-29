@@ -6,7 +6,7 @@ Tugas Akhir **BTNG 2026 · Divisi Mobile** (DNCC, Universitas Dian Nuswantoro).
 Dibuat oleh **Miftachul Jannah Wigno Febriyani (Mita)** · [MIT License](LICENSE) © 2026 Mita
 
 - 🌐 Web: https://kulkasku-blue.vercel.app/
-- 📱 APK Android: [unduh versi terbaru](https://github.com/mitafbr/kulkasku/releases/latest/download/app-release.apk)
+- 📱 APK Android: [unduh versi terbaru](https://mitafbr.github.io/portofolio/unduh/kulkasku.apk)
 
 ---
 

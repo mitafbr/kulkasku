@@ -89,7 +89,8 @@ static const String supabaseUrl = 'https://abcdxyz.supabase.co';
 static const String supabaseAnonKey = 'eyJ....';
 ```
 
-7. Jalankan lagi `flutter run -d chrome`, lalu coba **Daftar** akun baru. Datanya akan muncul di Supabase → **Table Editor**.
+7. Pasang fungsi login username: Supabase → **Edge Functions** → **Deploy a new function** → beri nama `masuk-username`, tempel isi `supabase/functions/masuk-username/index.ts`, lalu **Deploy**.
+8. Jalankan lagi `flutter run -d chrome`, lalu coba **Daftar** akun baru. Datanya akan muncul di Supabase → **Table Editor**.
 
 > ⚠️ Yang boleh ditaruh di kode hanya **anon key**. **Service role key JANGAN PERNAH** ditaruh di kode atau di GitHub.
 > Paket gratis Supabase "tidur" kalau 7 hari tidak dipakai. Kalau web tiba-tiba gagal masuk, buka dashboard Supabase lalu klik **Restore project**.
@@ -117,10 +118,9 @@ Tombol **Masuk dengan Google** baru berfungsi setelah langkah 2 (Supabase) seles
 2. Tempel **Client ID** dan **Client secret** → Save.
 3. Supabase → **Authentication → URL Configuration**:
    - **Site URL**: `https://kulkasku-blue.vercel.app/`
-   - **Redirect URLs** → tambahkan empat alamat ini:
+   - **Redirect URLs** → tambahkan tiga alamat ini:
      - `http://localhost:8080/**` (untuk coba di laptop)
      - `https://kulkasku-blue.vercel.app/**` (web publik, dipakai juga oleh APK)
-     - `https://mitafbr.github.io/kulkasku/**` (alamat lama, untuk APK versi lama)
      - `kulkasku://login-callback` (APK Android)
 
 **C. Jalankan ulang**
@@ -168,8 +168,8 @@ Saat pertama push, akan muncul jendela login GitHub. Login saja, lalu tunggu sam
    - Kalau belum jalan, klik workflow-nya lalu **Run workflow**.
 3. Hasilnya:
    - **Web**: `https://kulkasku-blue.vercel.app/` (dibangun oleh Vercel, bukan GitHub Actions)
-   - **APK**: halaman **Releases** di repo, file `app-release.apk`. Link unduh langsung:
-     `https://github.com/mitafbr/kulkasku/releases/latest/download/app-release.apk`
+   - **APK**: halaman **Releases** di repo ini, file `app-release.apk`. Karena repo ini privat, simpan file itu sebagai `unduh/kulkasku.apk` di repo `portofolio` supaya bisa diunduh orang:
+     `https://mitafbr.github.io/portofolio/unduh/kulkasku.apk`
    - Di versi web ada tombol **Unduh APK Android** yang memakai link itu.
 
 Cara memasang APK di HP: unduh `app-release.apk`, buka file-nya, izinkan **Instal dari sumber tidak dikenal**, lalu Install.
@@ -193,7 +193,7 @@ Web dan APK otomatis dibangun ulang.
 ## 6. Hak cipta & keamanan
 
 - **LICENSE (MIT © 2026 Mita)**: siapa pun yang memakai kodenya **wajib** mencantumkan namamu dan teks lisensi. Namamu juga tampil di halaman **Tentang** di dalam aplikasi.
-- Repo **public** berarti kodenya bisa dibaca orang. Kalau dibuat private, web di Vercel tetap jalan, tapi link unduh APK dari Releases tidak bisa dibuka orang lain.
+- Repo ini dibuat **private** supaya kodenya tidak bisa dibaca orang. Web di Vercel tetap jalan, dan APK dibagikan lewat web portofolio (`unduh/kulkasku.apk`).
 - Yang tidak boleh bocor sudah diamankan:
   - Kata sandi pengguna dienkripsi oleh Supabase.
   - Tiap akun hanya bisa membaca datanya sendiri (Row Level Security).
@@ -206,4 +206,4 @@ Web dan APK otomatis dibangun ulang.
 Kalau nanti membeli domain (misalnya `kulkasku.my.id`):
 1. Vercel → project **kulkasku** → **Settings → Domains** → tambahkan `kulkasku.my.id`.
 2. Di panel DNS penjual domain, buat record persis seperti yang ditampilkan Vercel.
-3. Ubah `linkWeb` di `lib/config.dart` dan alamat di `tool/pages/index.html`, tambahkan alamat baru di Supabase (bagian 2b langkah B.3), lalu push.
+3. Ubah `linkWeb` di `lib/config.dart`, tambahkan alamat baru di Supabase (bagian 2b langkah B.3), lalu push.

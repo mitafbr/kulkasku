@@ -24,9 +24,10 @@ class AppConfig {
   /// Alamat web Kulkasku di Vercel (tanpa garis miring di akhir). Dipakai APK untuk login Google.
   static const String linkWeb = 'https://kulkasku-blue.vercel.app';
 
-  /// Repo GitHub kamu (dipakai untuk link "Unduh APK" & halaman Tentang).
-  static const String githubRepo = 'mitafbr/kulkasku';
-  static String get linkApk => 'https://github.com/$githubRepo/releases/latest/download/app-release.apk';
+  /// Repo publik (dipakai untuk link "Unduh APK", halaman Tentang, dan Kontak).
+  /// Repo kode Kulkasku sendiri privat, jadi APK-nya dibagikan lewat repo portofolio.
+  static const String githubRepo = 'mitafbr/portofolio';
+  static String get linkApk => 'https://mitafbr.github.io/portofolio/unduh/kulkasku.apk';
   static String get linkRepo => 'https://github.com/$githubRepo';
 
   static bool get pakaiSupabase => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;

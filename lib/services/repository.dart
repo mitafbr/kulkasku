@@ -101,15 +101,12 @@ class SupabaseRepo implements KulkasRepo {
 
   @override
   Future<Profil> masuk(String usernameAtauEmail, String password) async {
-    var email = usernameAtauEmail.trim();
-    if (!email.contains('@')) {
-      final hasil = await api.rpc('email_by_username', {'uname': email.toLowerCase()});
-      if (hasil == null || hasil.toString().isEmpty) {
-        throw ApiException('Username tidak ditemukan.');
-      }
-      email = hasil.toString();
+    final masukan = usernameAtauEmail.trim();
+    if (masukan.contains('@')) {
+      await api.masukEmail(masukan, password);
+    } else {
+      await api.masukUsername(masukan.toLowerCase(), password);
     }
-    await api.masukEmail(email, password);
     return _profil();
   }
 
